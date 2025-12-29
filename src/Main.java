@@ -6,6 +6,7 @@ import ReferenciaMetodos.Gerente;
 import ReferenciaMetodos.Persona;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -87,5 +88,26 @@ public class Main {
         personas.add(new Gerente());
 
         personas.forEach(Persona::saludar);
+
+        System.out.println("---------------------------------------------");
+
+        //STREAMS
+
+        //Son una secuencia de elementos sobre las que se puede realizar operaciones
+        //se usan operaciones intermedias y operaciones finales
+
+        List<String> nombres = new ArrayList<>();
+        nombres.add("Juan");
+        nombres.add("Pablo");
+        nombres.add("Javier");
+        nombres.add("Sebastian");
+
+        nombres.stream().forEach(System.out::println);
+
+        List<String> paises = Arrays.asList("España","México","Argentina",
+                "Francia","Italia","Alemania","Portugal","Chile","Colombia","Peru");
+
+        paises.stream().filter(pais -> pais.toLowerCase().contains("a"))
+                .forEach(System.out::println);
     }
 }
