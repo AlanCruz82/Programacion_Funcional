@@ -5,12 +5,10 @@ import ReferenciaMetodos.Empleado;
 import ReferenciaMetodos.Gerente;
 import ReferenciaMetodos.Persona;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -132,5 +130,50 @@ public class Main {
         if (stringNull==null){
             System.out.println("El valor es nulo");
         }
+
+        System.out.println("---------------------------------------------");
+
+        //COLLECTORS
+
+        //Son una herramienta de la API Streams de Java que permiten
+        //recolectar los resultados de un stream en una estructura final
+
+        //Collectors.toList Recolecta el resultado en una lista
+        List<String> nombresCollector = List.of("Juan","Sebastian","Pablo","Jose","Enrique");
+        List<String> nombresConA = nombresCollector.stream()
+                .filter(nombre -> nombre.contains("a"))
+                .collect(Collectors.toList());
+
+        System.out.println("Nombres : " + nombresCollector);
+        System.out.println("Nombres con a : " + nombresConA);
+
+        //Collectors.toSet Recolecta el resultado en una coleccion de tipo Set
+        List<String> lenguajes = List.of("java","python","java","PHP","javascript");
+        Set<String> lenguajesSinRepetidos = lenguajes.stream().map(String::toUpperCase).collect(Collectors.toSet());
+
+        System.out.println("Lenguajes : " + lenguajes);
+        System.out.println("Lenguajes sin repetir : " + lenguajesSinRepetidos);
+
+        //Collectors.joining Une en un String los resultados de la forma que se le indique
+        List<String> sgbds = List.of("MySQL","Oracle","PostgreSQL");
+        String listaTecnologia = sgbds.stream().
+                map(String::toUpperCase)
+                .collect(Collectors.joining(" | "));
+
+        System.out.println(listaTecnologia);
+
+        //Collectors.counting Permite contar en base a un criterio y retorna el resultado
+        List<String> paisesCollector = List.of("Lituania","España","Argentina","Laos","Perú","México");
+        Long cantidadConL = paisesCollector.stream()
+                .filter(pais -> pais.startsWith("L"))
+                .collect(Collectors.counting());
+
+        System.out.println("Cantidad de paises con L : " + cantidadConL);
+
+        //Collectors.partitioningBy Permite generar particiones en base a un valor booleano
+        List<Integer> edades = List.of(13,15,20,21,35,33,32,48,57,12,10);
+        Map<Boolean, List<Integer>> mayores = edades.stream().collect(Collectors.partitioningBy(edad -> edad>18));
+
+        System.out.println(mayores);
     }
 }
