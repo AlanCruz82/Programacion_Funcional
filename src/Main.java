@@ -175,5 +175,30 @@ public class Main {
         Map<Boolean, List<Integer>> mayores = edades.stream().collect(Collectors.partitioningBy(edad -> edad>18));
 
         System.out.println(mayores);
+
+        System.out.println("---------------------------------------------");
+
+        //PARALLEL STREAM
+
+        //Son streams que se pueden procesar en paralelo aprovechando
+        //la capacidad del procesor, los nucleos y los hilos de cada uno
+
+        //La principal diferencia es que al ejecutarse en paralelo no se
+        //garantiza que los elementos se procesen de manera secuencial u
+        //ordenada
+
+        int[] numeros = {1,2,3,4,5,6,7,8,9,10};
+
+        long tiempoInicio = System.nanoTime();
+        Arrays.stream(numeros).forEach(num -> System.out.println("Secuencial " + num));
+        long tiempoFin = System.nanoTime();
+
+        System.out.println("Tiempo secuencial " + (tiempoFin-tiempoInicio) + " nanosegundos");
+
+        tiempoInicio = System.nanoTime();
+        Arrays.stream(numeros).parallel().forEach(num -> System.out.println("Paralelo " + num));
+        tiempoFin = System.nanoTime();
+
+        System.out.println("Tiempo paralelo " + (tiempoFin-tiempoInicio) + " nanosegundos");
     }
 }
