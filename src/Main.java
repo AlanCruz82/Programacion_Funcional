@@ -8,6 +8,7 @@ import ReferenciaMetodos.Persona;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
@@ -109,5 +110,27 @@ public class Main {
 
         paises.stream().filter(pais -> pais.toLowerCase().contains("a"))
                 .forEach(System.out::println);
+
+        System.out.println("---------------------------------------------");
+
+        //OPTIONALS
+
+        //Es una clase introducida a partir de jAVA 8 que se usa
+        //para manejar de forma segura valores que pueden ser nulos y
+        //asi evitar la excepcion NullPointerException
+
+        //Con el metodo ofNullable podemos ingresar un valor nulo y en
+        //ese caso se convierte en un objeto con valor vacio
+        Optional<String> stringNull = Optional.ofNullable(null);
+        //El metodo of solo permite ingresar valores y no nulos, en caso
+        //de recibir un nulo manda una excepcion
+        //Optional<String> stringNull = Optional.of(null);
+        if (stringNull.isEmpty()){
+            System.out.println("El valor es vacio");
+        }
+
+        if (stringNull==null){
+            System.out.println("El valor es nulo");
+        }
     }
 }
